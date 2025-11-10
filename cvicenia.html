@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informácie o taktických cvičeniach</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      color: white;
+      background: linear-gradient(
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.6)
+        ),
+        url('fireman.avif') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff9800, #ff5722);
+      text-align: center;
+      padding: 20px 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 6px solid #ff9800;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .card h2 {
+      color: #ffb74d;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      line-height: 1.6em;
+    }
+
+    a.back-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff9800, #ff5722);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    a.back-btn:hover {
+      background: linear-gradient(135deg, #ffa733, #ff7043);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.6em; }
+      .container { margin: 20px; padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Typy taktických cvičení</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Protipožiarne cvičenia</h2>
+      <p>Slúžia na nácvik zásahov pri požiaroch rôznych typov objektov. Cieľom je precvičiť koordináciu hasičských jednotiek, správne používanie techniky a bezpečné evakuačné postupy.</p>
+    </div>
+
+    <div class="card">
+      <h2>Protipovodňové cvičenia</h2>
+      <p>Zameriavajú sa na postupy pri hrozbe alebo vzniku povodne. Obsahujú stavbu hrádzí, použitie čerpadiel, zabezpečenie evakuácie obyvateľstva a ochranu majetku.</p>
+    </div>
+
+    <div class="card">
+      <h2>Evakuačné cvičenia</h2>
+      <p>Testujú pripravenosť osôb na rýchlu a bezpečnú evakuáciu z budov alebo území. Cieľom je preveriť varovné systémy a evakuačné trasy.</p>
+    </div>
+
+    <div class="card">
+      <h2>Záchranné cvičenia</h2>
+      <p>Simulujú zásahy pri dopravných nehodách, kolapsoch budov alebo iných mimoriadnych udalostiach. Precvičujú sa prvky prvej pomoci, stabilizácie a záchrany osôb.</p>
+    </div>
+
+    <a href="index.html" class="back-btn">Späť na hlavnú stránku</a>
+  </div>
+</body>
+</html>

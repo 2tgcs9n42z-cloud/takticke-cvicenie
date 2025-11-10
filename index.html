@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taktické cvičenie konfigurátor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+    }
+
+    body {
+      background: linear-gradient(
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.6)
+        ),
+        url('fireman.avif') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; /* zarovnanie hore, nie na stred */
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 40px 35px;
+      border-radius: 25px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      animation: fadeIn 1.2s ease-in-out;
+      margin-top: 80px; /* 💡 toto posúva formulár nižšie */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.3em;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    form label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 1.1em;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1em;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255,255,255,0.85);
+      color: #333;
+      transition: 0.25s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background: rgba(255,255,255,1);
+      box-shadow: 0 0 8px #ff9800;
+    }
+
+    .summary {
+      margin-top: 30px;
+      background: rgba(0,0,0,0.55);
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 1em;
+      line-height: 1.6em;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .summary h2 {
+      margin-bottom: 10px;
+      font-size: 1.4em;
+      color: #ff9800;
+    }
+
+    .btn, .link-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff9800, #ff5722);
+      color: #fff;
+      font-size: 1.1em;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover, .link-btn:hover {
+      background: linear-gradient(135deg, #ffa733, #ff7043);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      .container { margin-top: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Návrh taktického cvičenia</h1>
+
+    <form id="form">
+      <label for="miesto">Miesto cvičenia:</label>
+      <input type="text" id="miesto" placeholder="Zadaj miesto" />
+
+      <label for="datum">Dátum:</label>
+      <input type="date" id="datum" />
+
+      <label for="typ">Typ taktického cvičenia:</label>
+      <select id="typ">
+        <option value="">-- Vyber typ --</option>
+        <option value="Protipožiarne">Protipožiarne</option>
+        <option value="Protipovodňové">Protipovodňové</option>
+        <option value="Evakuačné">Evakuačné</option>
+        <option value="Záchranné">Záchranné</option>
+      </select>
+
+      <label for="popis">Popis / poznámky:</label>
+      <textarea id="popis" rows="4" placeholder="Napíš scenár, ciele alebo poznámky..."></textarea>
+
+      <button type="button" class="btn" onclick="aktualizujZhrnutie()">Zobraziť zhrnutie</button>
+
+      <a href="cvicenia.html" class="link-btn">Informácie o typoch cvičení</a>
+    </form>
+
+    <div class="summary" id="summary">
+      <h2>Zhrnutie:</h2>
+      <p>Miesto: </p>
+      <p>Dátum: </p>
+      <p>Typ: </p>
+      <p>Popis: </p>
+    </div>
+  </div>
+
+  <script>
+    function aktualizujZhrnutie() {
+      const miesto = document.getElementById("miesto").value || '—';
+      const datum = document.getElementById("datum").value || '—';
+      const typ = document.getElementById("typ").value || '—';
+      const popis = document.getElementById("popis").value || '—';
+
+      document.getElementById("summary").innerHTML = `
+        <h2>Zhrnutie:</h2>
+        <p>Miesto: ${miesto}</p>
+        <p>Dátum: ${datum}</p>
+        <p>Typ: ${typ}</p>
+        <p>Popis: ${popis}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
